@@ -17,25 +17,20 @@ env:
   HUSKY: 0
 
 jobs:
-  release:
-    name: Release
-    environment: release-npm
+  # No app token and no `id-token`: everything that gets published is built here.
+  prepare:
+    name: Prepare
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     permissions:
-      contents: read # the app token, not GITHUB_TOKEN, pushes the release and opens the PR
-      id-token: write # Required for OIDC (Trusted publishing)
+      contents: read # required to check out the repository
+
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+      tarballs: ${{ steps.pack.outputs.pack-dir-artifact-id }}
 
     steps:
-      - name: Create release helper token
-        id: release-helper
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ vars.RELEASE_HELPER_APP_ID }}
-          private-key: ${{ secrets.RELEASE_HELPER_PRIVATE_KEY }}
-          permission-contents: write # pushes the release branch, tags and releases
-          permission-pull-requests: write # opens and updates the release PR
-
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,12 +42,104 @@ jobs:
           cache: false
           ignore-scripts: true
 
-      - name: Create Release Pull Request or Publish to npm
-        id: changesets
-        uses: changesets/action@22ccf9aa43179fe9e27dc62e575971d28cce197c # v2.0.0
+      # `version` with changesets pending, `publish` with a version not yet released, or `none`.
+      - name: Select mode
+        id: mode
+        uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+
+      - name: Build
+        if: ${{ steps.mode.outputs.mode == 'publish' }}
+        run: pnpm run build
+
+      - name: Pack
+        id: pack
+        if: ${{ steps.mode.outputs.mode == 'publish' }}
+        uses: changesets/action/pack@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+
+  version:
+    name: Version
+    needs: prepare
+    if: ${{ needs.prepare.outputs.mode == 'version' }}
+
+    environment:
+      name: release-npm # where the release helper's credentials live
+      deployment: false
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read # the app token, not GITHUB_TOKEN, pushes the release branch and opens the PR
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install Dependencies
+        uses: marcalexiei/github-actions/setup-node-and-pnpm@202034e58f261f22076013cc79dac8aa57546b57 # v5.0.0
+        with:
+          cache: false
+          ignore-scripts: true
+
+      # A GitHub App token, not GITHUB_TOKEN: events from the default token do not
+      # start other workflows, so CI would never run on the release PR.
+      - name: Create release helper token
+        id: release-helper
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_HELPER_APP_ID }}
+          private-key: ${{ secrets.RELEASE_HELPER_PRIVATE_KEY }}
+          permission-contents: write # pushes the release branch
+          permission-pull-requests: write # opens and updates the release PR
+
+      - name: Create or update the release pull request
+        uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           github-token: ${{ steps.release-helper.outputs.token }}
           commit-message: 'chore: release'
           pr-title: 'chore: release'
           pr-base-branch: main
-          publish-script: 'pnpm release'
+
+  publish:
+    name: Publish
+    needs: prepare
+    if: ${{ needs.prepare.outputs.mode == 'publish' }}
+
+    environment: release-npm
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read # the app token, not GITHUB_TOKEN, pushes the tags and releases
+      id-token: write # required for npm OIDC trusted publishing
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Dependencies
+        uses: marcalexiei/github-actions/setup-node-and-pnpm@202034e58f261f22076013cc79dac8aa57546b57 # v5.0.0
+        with:
+          cache: false
+          ignore-scripts: true
+
+      - name: Create release helper token
+        id: release-helper
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_HELPER_APP_ID }}
+          private-key: ${{ secrets.RELEASE_HELPER_PRIVATE_KEY }}
+          permission-contents: write # pushes the tags and releases
+
+      # The tarballs as `prepare` packed them: nothing is built here.
+      - name: Publish to npm
+        uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          github-token: ${{ steps.release-helper.outputs.token }}
+          pack-dir-artifact-id: ${{ needs.prepare.outputs.tarballs }}

@@ -4,9 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { loadESLint } from 'eslint';
 import { describe, expect, it } from 'vitest';
 
+import { withoutNodeType } from '../tests-setup/messages.js';
+
 describe('config recommended', async () => {
   const dirname = path.dirname(fileURLToPath(import.meta.url));
-  const ESLint = await loadESLint({ useFlatConfig: true });
+  const ESLint = await loadESLint();
   const eslint = new ESLint({
     cwd: path.join(dirname, './fixtures/recommended'),
   });
@@ -29,7 +31,7 @@ describe('config recommended', async () => {
     const [invalidResult] = res;
     expect(invalidResult).toHaveProperty('errorCount', 2);
     expect(invalidResult).toHaveProperty('fixableErrorCount', 2);
-    expect(invalidResult.messages).toMatchSnapshot(
+    expect(withoutNodeType(invalidResult.messages)).toMatchSnapshot(
       'should have 2 errors: 1 for import and 1 for prefix',
     );
   });
@@ -42,7 +44,7 @@ describe('config recommended', async () => {
     const [invalidResult] = res;
     expect(invalidResult).toHaveProperty('errorCount', 2);
     expect(invalidResult).toHaveProperty('fixableErrorCount', 2);
-    expect(invalidResult.messages).toMatchSnapshot(
+    expect(withoutNodeType(invalidResult.messages)).toMatchSnapshot(
       '1 error for the import and 1 error for the useState',
     );
   });

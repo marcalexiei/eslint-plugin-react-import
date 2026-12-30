@@ -1,8 +1,10 @@
 {
-  "$schema": "https://unpkg.com/@changesets/config@4.0.0/schema.json",
+  "$schema": "https://unpkg.com/@changesets/config@4/schema.json",
   "changelog": [
-    "@changesets/changelog-github",
-    { "repo": "marcalexiei/eslint-plugin-react-import" }
+    "changesets-changelog-github-conventional",
+    {
+      "repo": "marcalexiei/eslint-plugin-react-import"
+    }
   ],
   "commit": false,
   "fixed": [],

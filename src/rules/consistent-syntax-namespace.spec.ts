@@ -49,17 +49,13 @@ describe('syntax rule js - `namespace`', () => {
           {
             code: "import React, { useState } from 'react';",
             output: "import * as React from 'react';",
-            errors: [
-              { messageId: 'wrongImport', data: { syntax: 'namespace' } },
-            ],
+            errors: [{ messageId: 'wrongImport', data: { syntax: 'namespace' } }],
           },
           {
             code: "import React from 'react';",
             options: ['namespace'],
             output: "import * as React from 'react';",
-            errors: [
-              { messageId: 'wrongImport', data: { syntax: 'namespace' } },
-            ],
+            errors: [{ messageId: 'wrongImport', data: { syntax: 'namespace' } }],
           },
           {
             code: dedent`
@@ -71,17 +67,13 @@ describe('syntax rule js - `namespace`', () => {
               import * as React from 'react';
               const el = React.createElement('div');
             `,
-            errors: [
-              { messageId: 'wrongImport', data: { syntax: 'namespace' } },
-            ],
+            errors: [{ messageId: 'wrongImport', data: { syntax: 'namespace' } }],
           },
           {
             code: "import { useState } from 'react';",
             options: ['namespace'],
             output: "import * as React from 'react';",
-            errors: [
-              { messageId: 'wrongImport', data: { syntax: 'namespace' } },
-            ],
+            errors: [{ messageId: 'wrongImport', data: { syntax: 'namespace' } }],
           },
         ],
       });
@@ -196,33 +188,25 @@ describe('syntax rule ts - `namespace`', () => {
           {
             code: "import React, { useState } from 'react';",
             output: "import * as React from 'react';",
-            errors: [
-              { messageId: 'wrongImport', data: { syntax: 'namespace' } },
-            ],
+            errors: [{ messageId: 'wrongImport', data: { syntax: 'namespace' } }],
           },
           {
             code: "import React from 'react';",
             options: ['namespace'],
             output: "import * as React from 'react';",
-            errors: [
-              { messageId: 'wrongImport', data: { syntax: 'namespace' } },
-            ],
+            errors: [{ messageId: 'wrongImport', data: { syntax: 'namespace' } }],
           },
           {
             code: "import type React from 'react';",
             options: ['namespace'],
             output: "import type * as React from 'react';",
-            errors: [
-              { messageId: 'wrongImport', data: { syntax: 'namespace' } },
-            ],
+            errors: [{ messageId: 'wrongImport', data: { syntax: 'namespace' } }],
           },
           {
             code: "import { useState } from 'react';",
             options: ['namespace'],
             output: "import * as React from 'react';",
-            errors: [
-              { messageId: 'wrongImport', data: { syntax: 'namespace' } },
-            ],
+            errors: [{ messageId: 'wrongImport', data: { syntax: 'namespace' } }],
           },
           {
             code: dedent`
@@ -234,9 +218,7 @@ describe('syntax rule ts - `namespace`', () => {
               import * as React from 'react';
               const [state, setState] = React.useState<string>('');
             `,
-            errors: [
-              { messageId: 'wrongImport', data: { syntax: 'namespace' } },
-            ],
+            errors: [{ messageId: 'wrongImport', data: { syntax: 'namespace' } }],
           },
           // both import value and import type
           {

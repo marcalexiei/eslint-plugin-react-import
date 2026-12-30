@@ -1,6 +1,23 @@
 packages:
   - ./
   - ./tests/fixtures/**
+
+overrides:
+  # eslint-doc-generator 3.7.1 (latest) needs editorconfig 3, still on a vulnerable minimatch 10
+  'editorconfig@3>minimatch': '^11.0.8'
+
 allowBuilds:
-  esbuild: true
+  # postinstall places the platform binary; without it `pnpm exec` fails
+  lefthook: true
   unrs-resolver: true
+
+trustPolicy: no-downgrade
+minimumReleaseAge: 1440
+
+minimumReleaseAgeExclude:
+  - '@marcalexiei/*'
+
+autoDedupe: true
+
+lockfile:
+  includeResolutionSettings: true

@@ -11,7 +11,6 @@ const eslintPluginReactImport = {
   },
   configs: {} as { recommended: Linter.Config },
   rules: {
-    // eslint-disable-next-line @typescript-eslint/naming-convention
     'consistent-syntax': consistentSyntaxRule,
   },
   processors: {},

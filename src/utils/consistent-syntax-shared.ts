@@ -30,11 +30,9 @@ export function createRuleListener(
 
   return {
     // eslint-disable-next-line @typescript-eslint/naming-convention
-    ImportDeclaration(node): void {
-      if (node.source.value !== 'react') {
-        return;
-      }
-
+    'ImportDeclaration[source.value="react"]': (
+      node: ESTree.ImportDeclaration,
+    ): void => {
       const { specifiers } = node;
 
       if (variant.isSatisfying(specifiers)) {

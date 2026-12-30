@@ -36,6 +36,18 @@ describe('syntax rule js - `namespace`', () => {
             code: "import OtherModule from 'otherModule';",
             options: ['namespace'],
           },
+          {
+            code: "import ReactDOM from 'react-dom';",
+            options: ['namespace'],
+          },
+          {
+            code: "import { jsx } from 'react/jsx-runtime';",
+            options: ['namespace'],
+          },
+          {
+            code: 'import * as React from "react";',
+            options: ['namespace'],
+          },
         ],
         invalid: [],
       });
@@ -55,6 +67,14 @@ describe('syntax rule js - `namespace`', () => {
           },
           {
             code: "import React from 'react';",
+            options: ['namespace'],
+            output: "import * as React from 'react';",
+            errors: [
+              { messageId: 'wrongImport', data: { syntax: 'namespace' } },
+            ],
+          },
+          {
+            code: 'import React from "react";',
             options: ['namespace'],
             output: "import * as React from 'react';",
             errors: [
@@ -182,6 +202,18 @@ describe('syntax rule ts - `namespace`', () => {
             code: "import OtherModule from 'otherModule';",
             options: ['namespace'],
           },
+          {
+            code: "import ReactDOM from 'react-dom';",
+            options: ['namespace'],
+          },
+          {
+            code: "import { jsx } from 'react/jsx-runtime';",
+            options: ['namespace'],
+          },
+          {
+            code: 'import * as React from "react";',
+            options: ['namespace'],
+          },
         ],
 
         invalid: [],
@@ -202,6 +234,14 @@ describe('syntax rule ts - `namespace`', () => {
           },
           {
             code: "import React from 'react';",
+            options: ['namespace'],
+            output: "import * as React from 'react';",
+            errors: [
+              { messageId: 'wrongImport', data: { syntax: 'namespace' } },
+            ],
+          },
+          {
+            code: 'import React from "react";',
             options: ['namespace'],
             output: "import * as React from 'react';",
             errors: [

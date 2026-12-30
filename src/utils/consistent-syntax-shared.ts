@@ -61,24 +61,34 @@ export function createRuleListener(
       }
     },
 
-    'Identifier[parent.type!="ImportDefaultSpecifier"][parent.type!="ImportSpecifier"][parent.type!="ImportNamespaceSpecifier"]':
-      (node: Identifier): void => {
-        if (!variant.trackNamedForPrefix) {
-          return;
-        }
-        if (!reactNamedImports.has(node.name)) {
-          return;
-        }
+    Identifier(node: Identifier & Rule.NodeParentExtension): void {
+      // Early exit instead of an attribute selector, which ESLint matches on every identifier.
+      if (reactNamedImports.size === 0) {
+        return;
+      }
 
-        const originalImportName = reactNamedImports.get(node.name)!;
-        context.report({
-          messageId: 'addPrefix',
-          loc: node.loc!,
-          fix(fixer) {
-            return fixer.replaceText(node, `React.${originalImportName}`);
-          },
-        });
-      },
+      const parentType = node.parent.type;
+      if (
+        parentType === 'ImportDefaultSpecifier' ||
+        parentType === 'ImportSpecifier' ||
+        parentType === 'ImportNamespaceSpecifier'
+      ) {
+        return;
+      }
+
+      const originalImportName = reactNamedImports.get(node.name);
+      if (originalImportName === undefined) {
+        return;
+      }
+
+      context.report({
+        messageId: 'addPrefix',
+        loc: node.loc!,
+        fix(fixer) {
+          return fixer.replaceText(node, `React.${originalImportName}`);
+        },
+      });
+    },
 
     MemberExpression(node: MemberExpression): void {
       if (allowedNamespaceMembers.size === 0 || namespaceImportNodes.size === 0) {

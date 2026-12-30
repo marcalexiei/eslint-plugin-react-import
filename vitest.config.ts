@@ -16,7 +16,7 @@ export default defineConfig({
       // No-regression floors — raise them as coverage improves, never lower them.
       thresholds: {
         statements: 94,
-        branches: 96,
+        branches: 97,
         functions: 95,
         lines: 94,
       },

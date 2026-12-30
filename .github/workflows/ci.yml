@@ -32,7 +32,6 @@ jobs:
       fail-fast: false
       matrix:
         node:
-          - 20
           - 22
           - 24
           - 26
@@ -46,17 +45,11 @@ jobs:
       - name: Install Dependencies
         uses: marcalexiei/github-actions/setup-node-and-pnpm@f19f1e45598d20d762f7b3f1d2df341989616897 # v5.2.0
         with:
-          save-cache: false # shares its cache key with Code checks
+          node-version: ${{ matrix.node }}
 
-      # The fixtures load the plugin from `dist`, and tsdown does not run on Node 20.
+      # the fixtures load the plugin from `dist`
       - name: Build
         run: pnpm run build
-
-      - name: Setup Node ${{ matrix.node }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: ${{ matrix.node }}
-          package-manager-cache: false
 
       - name: Run test
         run: pnpm run test

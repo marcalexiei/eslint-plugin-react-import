@@ -60,13 +60,6 @@ export default defineConfig(
     },
   },
   {
-    files: ['src/index.ts'],
-    rules: {
-      // zshy only emits `module.exports =` for a plain `export default`
-      'unicorn/prefer-export-from': 'off',
-    },
-  },
-  {
     ...pluginEslintNode.configs['flat/recommended-module'],
     rules: {
       ...pluginEslintNode.configs['flat/recommended-module'].rules,

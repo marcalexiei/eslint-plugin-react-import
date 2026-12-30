@@ -21,7 +21,7 @@ defaults:
 
 jobs:
   test:
-    name: Test on Node ${{ matrix.node }} with ESLint ${{ matrix.eslint }}
+    name: Test on Node ${{ matrix.node }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
 
@@ -36,9 +36,6 @@ jobs:
           - 22
           - 24
           - 26
-        eslint:
-          - 9
-          - 10
 
     steps:
       - name: Checkout
@@ -49,21 +46,17 @@ jobs:
       - name: Install Dependencies
         uses: marcalexiei/github-actions/setup-node-and-pnpm@f19f1e45598d20d762f7b3f1d2df341989616897 # v5.2.0
         with:
-          node-version: ${{ matrix.node }}
-          # Both ESLint legs of a Node.js version share a cache key.
-          save-cache: ${{ matrix.eslint == 10 }}
+          save-cache: false # shares its cache key with Code checks
 
-      # The lockfile pins one ESLint major; the matrix tests the others.
-      # arbitre ignore=adhoc-packages
-      - name: Install ESLint (if needed)
-        if: ${{ matrix.eslint != 10 }}
-        env:
-          ESLINT_VERSION: ${{ matrix.eslint }}
-        run: pnpm install "eslint@$ESLINT_VERSION" --save-dev --workspace-root
-
-      # the fixtures load the plugin from `dist`
+      # The fixtures load the plugin from `dist`, and tsdown does not run on Node 20.
       - name: Build
         run: pnpm run build
+
+      - name: Setup Node ${{ matrix.node }}
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
 
       - name: Run test
         run: pnpm run test

@@ -11,6 +11,9 @@ allowBuilds:
   lefthook: true
   unrs-resolver: true
 
+permissions:
+  rules: { tsdown: { skills: false } }
+
 trustPolicy: no-downgrade
 minimumReleaseAge: 1440
 

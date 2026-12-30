@@ -10,7 +10,7 @@ Setup and conventions follow [eslint-plugin-stylelint-plugin](https://github.com
 ## Common commands
 
 ```bash
-pnpm build          # zshy, ESM and CJS, to dist/
+pnpm build          # tsdown, ESM only, to dist/
 pnpm test           # run the test suite (needs a build first)
 pnpm test:coverage  # run it with coverage + thresholds
 pnpm typecheck      # tsc
@@ -27,10 +27,6 @@ pnpm validate       # format, build, every lint, test and typecheck
 - `src/utils/consistent-syntax-shared.ts` holds the listeners they share.
 - `src/configs/recommended.ts` builds the `recommended` config.
 - `tests/` lints the projects of `tests/fixtures`, which load the plugin from `dist`. Their errors are deliberate.
-
-`zshy` stays on 0.8: 0.9 needs TypeScript 7.1, which typescript-eslint does not support yet.
-
-`lint:publish` ignores `false-cjs`: `zshy` writes one `types` entry, for CommonJS, in `exports`.
 
 ## Quality expectations
 

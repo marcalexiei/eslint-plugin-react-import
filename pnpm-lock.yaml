@@ -203,8 +203,8 @@ importers:
         specifier: 3.2.0
         version: 3.2.0
       '@marcalexiei/eslint-config':
-        specifier: 9.2.0
-        version: 9.2.0(f3d2ca6ba9ab923cbbdb741b06498489)
+        specifier: 9.3.0
+        version: 9.3.0(f3d2ca6ba9ab923cbbdb741b06498489)
       '@marcalexiei/prettier-config':
         specifier: 2.0.1
         version: 2.0.1(prettier@3.10.3)
@@ -595,8 +595,8 @@ packages:
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
 
-  '@marcalexiei/eslint-config@9.2.0':
-    resolution: {integrity: sha512-VIThciq7o5f8dMiQnN9SfPR7eAdjwsEBMbhT9GZx4woEL/yZ7GL47S2WNU4/+8NbEqPO4PXN/dQvcNJf5NmoYw==}
+  '@marcalexiei/eslint-config@9.3.0':
+    resolution: {integrity: sha512-nXGm/RFICeFJiuwKS9fMccaGXD6/Mcf8sj//cxaRby82fpeb2EMp9TM38QebnwEjm509wZhMEvJyl127KZnagw==}
     engines: {node: ^22.13 || >=24}
     peerDependencies:
       '@vitest/eslint-plugin': ^1.6.29
@@ -3091,7 +3091,7 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
 
-  '@marcalexiei/eslint-config@9.2.0(f3d2ca6ba9ab923cbbdb741b06498489)':
+  '@marcalexiei/eslint-config@9.3.0(f3d2ca6ba9ab923cbbdb741b06498489)':
     dependencies:
       '@eslint-react/kit': 5.30.10(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       '@typescript-eslint/utils': 8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)

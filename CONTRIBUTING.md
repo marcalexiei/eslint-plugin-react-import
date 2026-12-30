@@ -45,4 +45,4 @@ pnpm run lint:docs
 
 ## Release
 
-[https://marcalexiei.github.io/contribute/release-changesets.html](https://marcalexiei.github.io/contribute/release-changesets.html)
+[https://marcalexiei.github.io/contribute/release-npm-staged-publishing.html](https://marcalexiei.github.io/contribute/release-npm-staged-publishing.html)

@@ -11,6 +11,7 @@
   "linked": [],
   "access": "public",
   "baseBranch": "main",
+  "stagedPublishing": true,
   "updateInternalDependencies": "patch",
   "ignore": ["tests-*"]
 }

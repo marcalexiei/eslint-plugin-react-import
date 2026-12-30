@@ -38,3 +38,7 @@ pnpm validate       # format, build, every lint, test and typecheck
 - Update the rule docs when a rule's behavior changes, then run `pnpm build:docs`.
 - Comments are short: one line where one line does, for a non-obvious decision.
 - Add a changeset for every user-facing change: its summary is a conventional-commits title, as `pnpm lint:changesets` checks.
+
+## Releasing
+
+Releases use Changesets and npm staged publishing: <https://marcalexiei.github.io/contribute/release-npm-staged-publishing.html>

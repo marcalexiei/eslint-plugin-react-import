@@ -18,7 +18,7 @@ defaults:
     shell: bash
 
 jobs:
-  # No app token and no `id-token`: everything that gets published is built here.
+  # No tokens here: this job runs the build.
   prepare:
     name: Prepare
     runs-on: ubuntu-24.04
@@ -37,13 +37,14 @@ jobs:
         with:
           persist-credentials: false
 
+      # No cache and no dependency scripts in any job here.
       - name: Install Dependencies
         uses: marcalexiei/github-actions/setup-node-and-pnpm@f19f1e45598d20d762f7b3f1d2df341989616897 # v5.2.0
         with:
           cache: false
           ignore-scripts: true
 
-      # `version` with changesets pending, `publish` with a version not yet released, or `none`.
+      # `version`, `publish` or `none`.
       - name: Select mode
         id: mode
         uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
@@ -85,8 +86,6 @@ jobs:
           cache: false
           ignore-scripts: true
 
-      # A GitHub App token, not GITHUB_TOKEN: events from the default token do not
-      # start other workflows, so CI would never run on the release PR.
       - name: Create release helper token
         id: release-helper
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
@@ -106,8 +105,9 @@ jobs:
           pr-title: 'chore: release'
           pr-base-branch: main
 
-  publish:
-    name: Publish
+  # No app token: release-tags.yml creates the tags later.
+  stage:
+    name: Stage
     needs: prepare
     if: ${{ needs.prepare.outputs.mode == 'publish' }}
 
@@ -117,7 +117,7 @@ jobs:
     timeout-minutes: 10
 
     permissions:
-      contents: read # the app token, not GITHUB_TOKEN, pushes the tags and releases
+      contents: read # required to check out the repository
       id-token: write # required for npm OIDC trusted publishing
 
     steps:
@@ -132,17 +132,9 @@ jobs:
           cache: false
           ignore-scripts: true
 
-      - name: Create release helper token
-        id: release-helper
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.RELEASE_HELPER_APP_ID }}
-          private-key: ${{ secrets.RELEASE_HELPER_PRIVATE_KEY }}
-          permission-contents: write # pushes the tags and releases
-
-      # The tarballs as `prepare` packed them: nothing is built here.
-      - name: Publish to npm
+      - name: Stage on npm
         uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
-          github-token: ${{ steps.release-helper.outputs.token }}
           pack-dir-artifact-id: ${{ needs.prepare.outputs.tarballs }}
+          create-github-releases: false
+          push-git-tags: false

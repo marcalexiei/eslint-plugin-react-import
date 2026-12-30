@@ -78,6 +78,6 @@ updates:
           - 'eslint-doc-generator'
           - 'knip'
           - 'lefthook'
-          - 'zshy'
+          - 'tsdown'
     cooldown:
       default-days: 7

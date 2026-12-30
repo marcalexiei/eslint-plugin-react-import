@@ -4,20 +4,19 @@
   "type": "module",
   "description": "ESLint plugin to ensure consistent react imports",
   "engines": {
-    "node": "^20 || ^22 || ^24 || >=26"
+    "node": "^20.19 || ^22.13 || >=24"
   },
   "publishConfig": {
     "access": "public"
   },
-  "main": "./dist/index.cjs",
-  "types": "./dist/index.d.cts",
-  "module": "./dist/index.js",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.cts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
-    }
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
   },
   "homepage": "https://github.com/marcalexiei/eslint-plugin-react-import",
   "bugs": {
@@ -38,11 +37,8 @@
     "type": "git",
     "url": "git+https://github.com/marcalexiei/eslint-plugin-react-import.git"
   },
-  "zshy": {
-    "exports": "./src/index.ts"
-  },
   "scripts": {
-    "build": "zshy",
+    "build": "tsdown",
     "build:docs": "pnpm run build && eslint-doc-generator",
     "typecheck": "tsc",
     "lint": "pnpm run lint:js && pnpm run lint:docs && pnpm run lint:knip",
@@ -51,7 +47,7 @@
     "lint:docs": "eslint-doc-generator --check",
     "lint:knip": "knip",
     "lint:changesets": "changesets-changelog-github-conventional check",
-    "lint:publish": "attw --pack . --ignore-rules false-cjs",
+    "lint:publish": "attw --pack . --profile esm-only",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "test": "vitest run",
@@ -67,7 +63,7 @@
     "@types/estree": "^1.0.8"
   },
   "peerDependencies": {
-    "eslint": "^9 || ^10"
+    "eslint": "^10"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.6",
@@ -90,9 +86,9 @@
     "knip": "6.58.0",
     "lefthook": "2.3.3",
     "prettier": "3.10.3",
+    "tsdown": "0.23.12",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
-    "vitest": "5.1.2",
-    "zshy": "0.8.1"
+    "vitest": "5.1.2"
   }
 }

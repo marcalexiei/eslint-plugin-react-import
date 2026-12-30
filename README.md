@@ -47,6 +47,10 @@ yarn add --dev eslint eslint-plugin-react-import
 pnpm add --save-dev eslint eslint-plugin-react-import
 ```
 
+Requires ESLint 10 and Node.js `^20.19 || ^22.13 || >=24`.
+
+The package is ESM only. A CommonJS config can still load it with `require('eslint-plugin-react-import').default`.
+
 ## Configuration
 
 > [!TIP]

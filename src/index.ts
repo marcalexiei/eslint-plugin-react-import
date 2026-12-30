@@ -1,3 +1,1 @@
-import { eslintPluginReactImport } from './eslintPluginReactImport.js';
-
-export default eslintPluginReactImport;
+export { eslintPluginReactImport as default } from './eslintPluginReactImport.js';

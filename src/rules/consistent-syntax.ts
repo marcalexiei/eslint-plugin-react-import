@@ -104,7 +104,7 @@ const syntaxRule: Rule.RuleModule = {
     defaultOptions: ['namespace'],
   },
   create(context) {
-    const [syntax = 'namespace'] = context.options as [StyleRuleOptionsSyntax?];
+    const [syntax] = context.options as [StyleRuleOptionsSyntax];
     const allowedNamespaceMembers =
       syntax === 'named' ? NAMED_ALLOWED_NAMESPACE_MEMBERS : undefined;
     return createRuleListener(context, syntax, variants[syntax], allowedNamespaceMembers);

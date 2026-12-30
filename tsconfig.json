@@ -1,6 +1,4 @@
 {
-  // a dotfile needs an explicit entry
-  "include": ["**/*", ".eslint-doc-generatorrc.ts"],
   "exclude": ["dist/**", "coverage/**", "tests/fixtures/**"],
   "compilerOptions": {
     // https://www.typescriptlang.org/tsconfig/

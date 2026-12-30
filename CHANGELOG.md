@@ -1,5 +1,15 @@
 # eslint-plugin-react-import
 
+## 3.0.1
+
+### ⚡️ Performance
+
+- Exit early in the identifier listener ([#151](https://github.com/marcalexiei/eslint-plugin-react-import/pull/151) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 🧹 Chores
+
+- Declare Node.js 26 support in `engines` ([#136](https://github.com/marcalexiei/eslint-plugin-react-import/pull/136) by [@marcalexiei](https://github.com/marcalexiei))
+
 ## 3.0.0
 
 ### 💥 Breaking changes

@@ -6,39 +6,78 @@ updates:
     schedule:
       interval: 'monthly'
     open-pull-requests-limit: 10
+    groups:
+      actions-marcalexiei:
+        applies-to: 'version-updates'
+        patterns:
+          - 'marcalexiei/*'
+
+      actions-changesets:
+        applies-to: 'version-updates'
+        patterns:
+          - 'changesets/*'
+    cooldown:
+      default-days: 7
 
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
       interval: 'monthly'
     open-pull-requests-limit: 10
+    # A dependency joins the first group it matches, so order is significant.
     groups:
-      dev-changeset:
+      changesets:
         applies-to: 'version-updates'
-        dependency-type: 'development'
         patterns:
           - '@changesets/*'
+          - 'changesets-changelog-github-conventional'
 
-      dev-code-checks:
+      # typescript-eslint ships as one version across all its entry points
+      typescript:
         applies-to: 'version-updates'
-        dependency-type: 'development'
         patterns:
-          - '@marcalexiei/prettier-config'
-          - '@marcalexiei/eslint-config'
-          - '@vitest/eslint-plugin'
-          - 'eslint-doc-generator'
-          - 'eslint-plugin-eslint-plugin'
-          - 'eslint-plugin-n'
-          - 'prettier'
+          - '@types/estree'
+          - '@types/node'
+          - '@typescript/*'
+          - '@typescript-eslint/*'
           - 'typescript'
           - 'typescript-eslint'
 
-      dev:
+      # `@vitest/coverage-v8` must move with `vitest`
+      vitest:
         applies-to: 'version-updates'
-        dependency-type: 'development'
         patterns:
-          - '@types/*'
-          - '@typescript-eslint/parser'
-          - 'eslint'
-          - 'zshy'
+          - '@vitest/*'
           - 'vitest'
+
+      eslint:
+        applies-to: 'version-updates'
+        patterns:
+          - '@marcalexiei/eslint-config'
+          - 'eslint'
+          - 'eslint-import-resolver-*'
+          - 'eslint-plugin-*'
+
+      prettier:
+        applies-to: 'version-updates'
+        patterns:
+          - '@marcalexiei/prettier-config'
+          - 'prettier'
+
+      react:
+        applies-to: 'version-updates'
+        patterns:
+          - '@types/react'
+          - 'react'
+
+      tooling:
+        applies-to: 'version-updates'
+        patterns:
+          - '@arethetypeswrong/cli'
+          - 'dedent'
+          - 'eslint-doc-generator'
+          - 'knip'
+          - 'lefthook'
+          - 'zshy'
+    cooldown:
+      default-days: 7

@@ -1,0 +1,27 @@
+# Fast checks only: the docs and published-artifact checks stay in CI.
+
+pre-commit:
+  parallel: false
+  jobs:
+    - name: format
+      glob: '*'
+      # Prettier fails on symlinks
+      exclude:
+        - CLAUDE.md
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+
+    - name: lint
+      glob: '*.{js,ts,mts,cts}'
+      run: pnpm exec eslint --fix --no-warn-ignored {staged_files}
+      stage_fixed: true
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: typecheck
+      run: pnpm run typecheck
+
+    # the fixtures load the plugin from `dist`
+    - name: test
+      run: pnpm run build && pnpm run test

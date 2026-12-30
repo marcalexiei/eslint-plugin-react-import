@@ -4,11 +4,17 @@
 
 [https://marcalexiei.github.io/contribute/setup-pnpm-nvm.html](https://marcalexiei.github.io/contribute/setup-pnpm-nvm.html)
 
-To check that every thing works correctly run:
+To install the dependencies and the Git hooks, then run every check:
 
 ```shell
-pnpm run build && pnpm run test
+pnpm install
+pnpm run validate
 ```
+
+## Git hooks
+
+[Lefthook](https://lefthook.dev) runs Prettier and ESLint over the staged files on `pre-commit`,
+and `typecheck`, `build` and `test` on `pre-push`.
 
 ## Test
 
@@ -24,7 +30,7 @@ There are two types of test:
 ## Documentation changes
 
 ```shell
-pnpm run update:eslint-docs
+pnpm run build:docs
 ```
 
 Be sure to check documentation lint via

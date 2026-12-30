@@ -1,14 +1,14 @@
 import type { Rule } from 'eslint';
-import type * as ESTree from 'estree';
+import type { Identifier, ImportDeclaration, MemberExpression } from 'estree';
 
 export interface SyntaxVariant {
-  isSatisfying: (specifiers: ESTree.ImportDeclaration['specifiers']) => boolean;
+  isSatisfying: (specifiers: ImportDeclaration['specifiers']) => boolean;
   invalidSpecifierTypes: ReadonlyArray<string>;
   trackNamedForPrefix: boolean;
   buildFix: (
     fixer: Rule.RuleFixer,
-    node: ESTree.ImportDeclaration,
-    allInvalidImports: ReadonlyArray<ESTree.ImportDeclaration>,
+    node: ImportDeclaration,
+    allInvalidImports: ReadonlyArray<ImportDeclaration>,
   ) => Rule.Fix | null;
 }
 
@@ -20,16 +20,15 @@ export function createRuleListener(
   allowedNamespaceMembers: ReadonlySet<string> = new Set(),
 ): Rule.RuleListener {
   let hasAlreadyAnImportSatisfyingSyntax = false;
-  const reactInvalidImports: Array<ESTree.ImportDeclaration> = [];
+  const reactInvalidImports: Array<ImportDeclaration> = [];
   const reactNamedImports = new Map<string, string>();
 
   // Maps namespace local identifier name → import node, used for allow-list exemptions.
-  const namespaceImportNodes = new Map<string, ESTree.ImportDeclaration>();
+  const namespaceImportNodes = new Map<string, ImportDeclaration>();
   // Invalid namespace imports that are exempt because an allowed member is accessed via them.
-  const exemptImports = new Set<ESTree.ImportDeclaration>();
+  const exemptImports = new Set<ImportDeclaration>();
 
   return {
-    // eslint-disable-next-line @typescript-eslint/naming-convention
     ImportDeclaration(node): void {
       if (node.source.value !== 'react') {
         return;
@@ -46,18 +45,12 @@ export function createRuleListener(
       for (const specifier of specifiers) {
         if (variant.invalidSpecifierTypes.includes(specifier.type)) {
           hasAtLeastOneInvalidSpecifier = true;
-          if (
-            variant.trackNamedForPrefix &&
-            specifier.type === 'ImportSpecifier'
-          ) {
+          if (variant.trackNamedForPrefix && specifier.type === 'ImportSpecifier') {
             const { local, imported } = specifier;
-            const exportedName = (imported as ESTree.Identifier).name;
+            const exportedName = (imported as Identifier).name;
             reactNamedImports.set(local.name, exportedName);
           }
-          if (
-            allowedNamespaceMembers.size > 0 &&
-            specifier.type === 'ImportNamespaceSpecifier'
-          ) {
+          if (allowedNamespaceMembers.size > 0 && specifier.type === 'ImportNamespaceSpecifier') {
             namespaceImportNodes.set(specifier.local.name, node);
           }
         }
@@ -68,9 +61,8 @@ export function createRuleListener(
       }
     },
 
-    // eslint-disable-next-line @typescript-eslint/naming-convention
     'Identifier[parent.type!="ImportDefaultSpecifier"][parent.type!="ImportSpecifier"][parent.type!="ImportNamespaceSpecifier"]':
-      (node: ESTree.Identifier): void => {
+      (node: Identifier): void => {
         if (!variant.trackNamedForPrefix) {
           return;
         }
@@ -88,35 +80,25 @@ export function createRuleListener(
         });
       },
 
-    // eslint-disable-next-line @typescript-eslint/naming-convention
-    MemberExpression(node: ESTree.MemberExpression): void {
-      if (
-        allowedNamespaceMembers.size === 0 ||
-        namespaceImportNodes.size === 0
-      ) {
+    MemberExpression(node: MemberExpression): void {
+      if (allowedNamespaceMembers.size === 0 || namespaceImportNodes.size === 0) {
         return;
       }
       if (node.computed || node.object.type !== 'Identifier') {
         return;
       }
       const objectName = node.object.name;
-      const propertyName = (node.property as ESTree.Identifier).name;
+      const propertyName = (node.property as Identifier).name;
       const importNode = namespaceImportNodes.get(objectName);
-      if (
-        importNode !== undefined &&
-        allowedNamespaceMembers.has(propertyName)
-      ) {
+      if (importNode !== undefined && allowedNamespaceMembers.has(propertyName)) {
         exemptImports.add(importNode);
       }
     },
 
-    // eslint-disable-next-line @typescript-eslint/naming-convention
     'Program:exit': (): void => {
-      const importsToReport = reactInvalidImports.filter(
-        (node) => !exemptImports.has(node),
-      );
+      const importsToReport = reactInvalidImports.filter((node) => !exemptImports.has(node));
 
-      if (!importsToReport.length) {
+      if (importsToReport.length === 0) {
         return;
       }
 
@@ -127,11 +109,7 @@ export function createRuleListener(
             data: { syntax },
             loc: reactImportNode.loc!,
             fix(fixer) {
-              return variant.buildFix(
-                fixer,
-                reactImportNode,
-                reactInvalidImports,
-              );
+              return variant.buildFix(fixer, reactImportNode, reactInvalidImports);
             },
           });
         } else {

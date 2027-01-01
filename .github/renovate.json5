@@ -1,0 +1,10 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+
+  extends: ['github>marcalexiei/configs:renovate-preset.json5'],
+
+  // Drops the preset's `tests` exclusion: the fixtures are workspace packages.
+  ignorePaths: ['**/node_modules/**'],
+
+  packageRules: [{ matchPackageNames: ['react', '@types/react'], groupName: 'react' }],
+}

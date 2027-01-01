@@ -21,7 +21,7 @@ jobs:
   # No tokens here: this job runs the build.
   prepare:
     name: Prepare
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
 
     permissions:
@@ -67,7 +67,7 @@ jobs:
       name: release-npm # where the release helper's credentials live
       deployment: false
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
 
     permissions:
@@ -113,7 +113,7 @@ jobs:
 
     environment: release-npm
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
 
     permissions:

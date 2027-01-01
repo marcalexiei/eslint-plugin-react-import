@@ -27,7 +27,7 @@ jobs:
       name: release-npm # where the release helper's credentials live
       deployment: false
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
 
     permissions:
@@ -65,7 +65,7 @@ jobs:
     name: Comment
     needs: tag
     if: ${{ !cancelled() && needs.tag.outputs.published == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
 
     environment:

@@ -1,5 +1,13 @@
 # eslint-plugin-react-import
 
+## 4.0.0
+
+### 💥 Breaking changes
+
+- Drop support for ESLint 9 and require Node.js `^20.19 || ^22.13 || >=24`, as ESLint 10 does ([#159](https://github.com/marcalexiei/eslint-plugin-react-import/pull/159) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Publish ESM only; CommonJS configs can still load the package through `require()`, under `.default` ([#159](https://github.com/marcalexiei/eslint-plugin-react-import/pull/159) by [@marcalexiei](https://github.com/marcalexiei))
+
 ## 3.0.1
 
 ### ⚡️ Performance

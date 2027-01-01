@@ -43,7 +43,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Dependencies
-        uses: marcalexiei/github-actions/setup-node-and-pnpm@f19f1e45598d20d762f7b3f1d2df341989616897 # v5.2.0
+        uses: marcalexiei/github-actions/setup-node-and-pnpm@2da50632093fbf456315687e846b3525fd7c355e # v5.3.0
         with:
           node-version: ${{ matrix.node }}
 
@@ -69,7 +69,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Dependencies
-        uses: marcalexiei/github-actions/setup-node-and-pnpm@f19f1e45598d20d762f7b3f1d2df341989616897 # v5.2.0
+        uses: marcalexiei/github-actions/setup-node-and-pnpm@2da50632093fbf456315687e846b3525fd7c355e # v5.3.0
         with:
           save-cache: false # shares its cache key with Code checks
 
@@ -94,7 +94,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Dependencies
-        uses: marcalexiei/github-actions/setup-node-and-pnpm@f19f1e45598d20d762f7b3f1d2df341989616897 # v5.2.0
+        uses: marcalexiei/github-actions/setup-node-and-pnpm@2da50632093fbf456315687e846b3525fd7c355e # v5.3.0
 
       - name: Build
         run: pnpm run build
@@ -123,7 +123,7 @@ jobs:
       contents: read # required to check out the repository
     steps:
       - name: Audit GitHub Actions
-        uses: marcalexiei/github-actions/audit-github-actions@f19f1e45598d20d762f7b3f1d2df341989616897 # v5.2.0
+        uses: marcalexiei/github-actions/audit-github-actions@2da50632093fbf456315687e846b3525fd7c355e # v5.3.0
 
   ci-ok:
     name: CI OK
@@ -140,6 +140,6 @@ jobs:
       contents: read # required to read the workflow file
     steps:
       - name: Check needed jobs
-        uses: marcalexiei/github-actions/check-needs@f19f1e45598d20d762f7b3f1d2df341989616897 # v5.2.0
+        uses: marcalexiei/github-actions/check-needs@2da50632093fbf456315687e846b3525fd7c355e # v5.3.0
         with:
           needs: ${{ toJSON(needs) }}
